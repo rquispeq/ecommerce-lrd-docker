@@ -1,0 +1,27 @@
+from ubuntu:latest
+
+expose 80
+
+run apt update
+
+run apt install -y apache2
+
+run apt install -y php-mysql mysql-client
+
+# Instala extensiones necesarias para Laravel
+run apt install -y php libapache2-mod-php php-mbstring php-xmlrpc php-soap php-gd php-xml php-cli php-zip php-bcmath php-tokenizer php-json php-pear curl git unzip zip
+
+run curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer
+
+run chmod +x /usr/local/bin/composer
+
+# Habilita mod_rewrite (Laravel lo necesita para URLs amigables)
+RUN a2enmod rewrite
+
+workdir /var/www/html
+
+COPY ./etc/apache2/000-default.conf /etc/apache2/sites-available/000-default.conf
+
+copy . .
+
+cmd apachectl -D FOREGROUND

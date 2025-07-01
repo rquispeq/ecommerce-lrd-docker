@@ -1,0 +1,11 @@
+from node:latest
+
+workdir /app
+
+run apt update && apt install -y curl
+
+run apt clean
+
+expose 5173
+
+cmd npm run dev
