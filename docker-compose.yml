@@ -13,11 +13,12 @@ services:
   
   frontend:
     build: 
-      context: ./frontend
-      dockerfile: DockerFile
+      context: ../
+      dockerfile: docker/frontend/DockerFile
     container_name: ecommerce_frontend
     volumes: 
       - ../frontend:/app
+      - /app/node_modules  # <- esto crea un volumen anónimo solo en el contenedor
     ports: 
       - 3000:5173
   backend:
