@@ -1,11 +1,19 @@
-from node:latest
+from node:24
 
 workdir /app
+
+# Copia los archivos de configuración
+COPY frontend/package.json frontend/package-lock.json ./
 
 run apt update && apt install -y curl
 
 run apt clean
 
 expose 5173
+
+run npm install
+
+# Copia el resto del código fuente
+COPY . .
 
 cmd npm run dev
