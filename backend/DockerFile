@@ -9,7 +9,7 @@ run apt install -y apache2
 run apt install -y php-mysql mysql-client
 
 # Instala extensiones necesarias para Laravel
-run apt install -y php libapache2-mod-php php-mbstring php-xmlrpc php-soap php-gd php-xml php-cli php-zip php-bcmath php-tokenizer php-json php-pear curl git unzip zip
+run apt install -y php libapache2-mod-php php-mbstring php-xmlrpc php-soap php-gd php-xml php-cli php-zip php-bcmath php-tokenizer php-json php-pear php-curl curl git unzip zip
 
 run curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer
 
